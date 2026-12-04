@@ -69,6 +69,3 @@ The runner prints `N in`, `N pass` and `N fail` for each file, for each
 record kind and in total, with the first failures of each file. The exit
 status is 1 when a record fails or when no record ran. The vectors are not
 in this repository.
-
-`NOTES-doc-gaps.md` lists the facts that the contract does not give and
-that this port took from the reference code.
