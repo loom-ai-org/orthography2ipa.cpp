@@ -2,6 +2,7 @@
 #include <fstream>
 #include <iostream>
 #include <sstream>
+#include <stdexcept>
 #include <string>
 
 #include "o2i/ir.hpp"
@@ -18,8 +19,9 @@ int main(int argc, char** argv) {
   }
   std::stringstream doc;
   doc << in.rdbuf();
-  int width = argc > 2 ? std::stoi(argv[2]) : 1;
   try {
+    int width = argc > 2 ? std::stoi(argv[2]) : 1;
+    if (width < 1) throw std::invalid_argument("the width must be 1 or more");
     o2i::ir::Interpreter it(doc.str());
     std::string line;
     while (std::getline(std::cin, line)) {

@@ -103,6 +103,8 @@ int main(int argc, char** argv) {
       std::string got, error;
       try {
         if (!it) throw Error(load_error);
+        if (!kind.is("case") && !kind.is("syllables") && !kind.is("syllable_text")) throw Error("unknown record kind");
+        if (!expect_error && rec.get("expect").null()) throw Error("the record has no expect");
         if (kind.is("syllables")) {
           std::vector<S> sylls = it->syllables(input);
           const Value& expect = rec.get("expect");
