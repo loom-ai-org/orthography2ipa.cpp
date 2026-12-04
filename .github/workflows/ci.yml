@@ -129,3 +129,31 @@ jobs:
         env:
           LD_LIBRARY_PATH: ${{ format('{0}/build/test-install/lib:{1}/silabificador/lib', github.workspace, runner.temp) }}
         run: ctest --test-dir build --output-on-failure -R 'orthography2ipa-(core|install|relocated-install)$'
+
+  # The IR v1 interpreter in ir/: a standalone CMake project with no
+  # dependency outside the C++17 standard library. It runs the conformance
+  # vectors of the pinned orthography2ipa commit that its port follows.
+  ir-interpreter:
+    runs-on: ubuntu-latest
+    env:
+      CC: gcc
+      CXX: g++
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: TigreGotico/orthography2ipa
+          ref: ba5ef2a1d7049e7b38e799b8875a4fd12abc44e0
+          path: o2i-reference
+          persist-credentials: false
+          sparse-checkout: tests/conformance/ir-v1
+      - name: Configure
+        run: >
+          cmake -S ir -B "$RUNNER_TEMP/ir-build" -DCMAKE_BUILD_TYPE=Release
+          -DO2I_CONFORMANCE_DIR="$GITHUB_WORKSPACE/o2i-reference/tests/conformance/ir-v1"
+      - name: Build
+        run: cmake --build "$RUNNER_TEMP/ir-build" --parallel
+      # --no-tests=error fails the job when the vectors are missing and CMake
+      # skipped the conformance test.
+      - name: Test
+        run: ctest --test-dir "$RUNNER_TEMP/ir-build" --output-on-failure --no-tests=error
