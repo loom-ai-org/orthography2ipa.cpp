@@ -14,9 +14,7 @@ byte-identical to the reference on the IR v1 conformance vectors.
    and the pattern matcher are in `src/`.
 2. Unicode facts come from the IR: `chars.ranges` (char bits) and
    `char_maps` (NFC, casefold, lowercase), as section 4 of the contract
-   requires. `data/unidata.json` is a copy of
-   `orthography2ipa/ir/unidata.json` at the pinned commit: the compiler
-   builds those IR tables from it, and the interpreter does not read it.
+   requires. The interpreter reads no Unicode database.
 3. No language knowledge in the code: no language codes and no
    per-language branches. The IR drives every stage.
 
